@@ -60,12 +60,37 @@ export default function BasicLayout() {
         return Icon ? <Icon /> : null
       })() : undefined,
       label: item.label,
+      path: item.path,
       children: item.children
-        ? item.children.map((child) => ({ key: child.key, label: child.label }))
+        ? item.children.map((child) => ({
+            key: child.key,
+            label: child.label,
+            icon: child.icon ? (() => {
+              const Icon = getIcon(child.icon)
+              return Icon ? <Icon /> : null
+            })() : undefined,
+            path: child.path,
+          }))
         : undefined,
     }))
 
-  const handleMenuClick = ({ key }: { key: string }) => navigate(key)
+  const findMenuItemPath = (items: MenuItem[], key: string): string | undefined => {
+    for (const item of items) {
+      if (item.key === key) return item.path
+      if (item.children) {
+        const found = findMenuItemPath(item.children, key)
+        if (found) return found
+      }
+    }
+    return undefined
+  }
+
+  const handleMenuClick = ({ key }: { key: string }) => {
+    const path = findMenuItemPath(menus, key)
+    if (path && !path.endsWith('/')) {
+      navigate(path)
+    }
+  }
 
   return (
     <Layout className="ruyi-layout" ref={layoutRef}>
