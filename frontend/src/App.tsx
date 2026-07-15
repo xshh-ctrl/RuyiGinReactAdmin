@@ -1,15 +1,6 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
-import BasicLayout from '@/layouts/BasicLayout'
-import Dashboard from '@/pages/Dashboard'
+import { RouterProvider } from 'react-router-dom'
+import { router } from '@/router'
 
 export default function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<BasicLayout />}>
-        <Route index element={<Navigate to="/dashboard" replace />} />
-        <Route path="dashboard" element={<Dashboard />} />
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
-      </Route>
-    </Routes>
-  )
+  return <RouterProvider router={router} />
 }

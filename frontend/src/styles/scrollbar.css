@@ -1,0 +1,13 @@
+/* ===== 发光蓝滚动条 ===== */
+
+.ruyi-content::-webkit-scrollbar { width: 7px; }
+.ruyi-content::-webkit-scrollbar-track { background: transparent; }
+.ruyi-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4D94E8, #1668DC);
+  border-radius: 4px;
+  box-shadow: 0 0 6px rgba(22,104,220,0.3);
+}
+.ruyi-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1668DC, #0A4BA0);
+  box-shadow: 0 0 10px rgba(22,104,220,0.5);
+}

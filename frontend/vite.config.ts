@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [
     react(),
     viteMockServe({
-      mockPath: 'mock',
+      mockPath: 'src/mock',
       enable: true,
     }),
   ],

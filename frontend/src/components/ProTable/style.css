@@ -1,0 +1,1 @@
+.ruyi-pro-table {\n  border-radius: var(--radius-lg) !important;\n  border: 1px solid var(--glass-border) !important;\n  background: rgba(255,255,255,0.82) !important;\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  box-shadow: var(--shadow-card);\n}\n\n.ruyi-pro-table-toolbar {\n  display: flex;\n  justify-content: flex-end;\n  margin-bottom: 16px;\n}

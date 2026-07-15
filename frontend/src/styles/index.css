@@ -1,0 +1,77 @@
+/* ===== 如意全局样式入口 ===== */
+@import './variables.css';
+@import './animations.css';
+@import './scrollbar.css';
+
+/* ===== 全局重置 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+a { color: inherit; text-decoration: none; }
+
+.ant-layout { background: transparent !important; }
+
+/* ===== 全局 Antd Button 升级 ===== */
+.ant-btn-primary {
+  background: linear-gradient(135deg, #1A78F0, #1668DC) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(22, 104, 220, 0.3) !important;
+  transition: all 0.3s var(--easing) !important;
+}
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #2A88FF, #1A78F0) !important;
+  box-shadow: 0 4px 16px rgba(22, 104, 220, 0.45) !important;
+  transform: translateY(-1px);
+}
+.ant-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 全局 Antd Tag 升级 */
+.ant-tag {
+  border-radius: 6px !important;
+  border: none !important;
+  padding: 1px 10px !important;
+  font-size: 12px !important;
+}
+
+/* 全局 Antd Table 升级 */
+.ant-table {
+  background: transparent !important;
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden;
+}
+.ant-table-thead > tr > th {
+  background: rgba(22, 104, 220, 0.04) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid rgba(22, 104, 220, 0.1) !important;
+}
+.ant-table-tbody > tr { transition: all 0.2s var(--easing-smooth) !important; }
+.ant-table-tbody > tr:hover > td { background: rgba(22, 104, 220, 0.03) !important; }
+
+/* 全局 Antd Modal 升级（玻璃拟态弹窗） */
+.ant-modal-content {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border-radius: var(--radius-xl) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 20px 60px rgba(10, 22, 40, 0.15) !important;
+}

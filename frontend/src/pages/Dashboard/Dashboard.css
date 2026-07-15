@@ -1,27 +1,48 @@
-/* ===== Dashboard 样式 ===== */
+/* ===== Dashboard 升级版样式 ===== */
 
 .dashboard-wrapper {
   max-width: 1400px;
   margin: 0 auto;
 }
 
-/* ---- 欢迎横幅 ---- */
+/* ========== 欢迎横幅 — 动态渐变 + 三色光斑 ========== */
 .welcome-banner {
-  background: linear-gradient(135deg, #0A1628 0%, #1668DC 60%, #1D6FE0 100%) !important;
-  border-radius: 10px !important;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(201,164,92,0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 15% 80%, rgba(77,148,232,0.25) 0%, transparent 50%),
+    linear-gradient(135deg, #0A1628 0%, #0A4BA0 30%, #1668DC 65%, #1A78F0 100%) !important;
+  background-size: 100% 100%, 100% 100%, 200% 200% !important;
+  border-radius: var(--radius-xl) !important;
   overflow: hidden;
   position: relative;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  box-shadow: 0 8px 32px rgba(10,22,40,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+  animation: gradientFlow 8s ease infinite;
 }
 
+@keyframes gradientFlow {
+  0%   { background-position: 0% 0%, 0% 0%, 0% 50%; }
+  50%  { background-position: 0% 0%, 0% 0%, 100% 50%; }
+  100% { background-position: 0% 0%, 0% 0%, 0% 50%; }
+}
+
+/* ★ 金色装饰光圈 */
 .welcome-banner::before {
   content: '';
   position: absolute;
-  top: -50%;
-  right: -10%;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(201, 164, 92, 0.15), transparent 70%);
+  top: -30%;
+  right: -5%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(201,164,92,0.18), transparent 70%);
+  border-radius: 50%;
   pointer-events: none;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  50%     { transform: scale(1.1); opacity: 1; }
 }
 
 .welcome-content {
@@ -32,23 +53,73 @@
   z-index: 1;
 }
 
+/* ★ 如意纹章 — 金色光晕呼吸 */
 .welcome-emblem {
-  font-family: "STKaiti", "KaiTi", serif;
+  font-family: "STKaiti","KaiTi",serif;
   font-size: 42px;
-  color: rgba(201, 164, 92, 0.5);
+  color: rgba(201,164,92,0.6);
   letter-spacing: 4px;
   user-select: none;
+  text-shadow: 0 0 20px rgba(201,164,92,0.4), 0 0 40px rgba(201,164,92,0.2);
+  animation: emblemGlow 3s ease-in-out infinite;
 }
 
-/* ---- 统计卡片 ---- */
+@keyframes emblemGlow {
+  0%,100% {
+    text-shadow: 0 0 20px rgba(201,164,92,0.4), 0 0 40px rgba(201,164,92,0.2);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(201,164,92,0.7), 0 0 60px rgba(201,164,92,0.4);
+  }
+}
+
+/* ========== 统计卡片 ========== */
 .stat-card {
-  border-radius: 8px !important;
-  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--glass-border) !important;
+  background: rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s var(--easing);
+  overflow: hidden;
+}
+
+/* ★ 顶部高光线 */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(22,104,220,0.2), transparent);
+  z-index: 1;
+}
+
+/* ★ 左侧彩色光条 */
+.stat-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent, #1668DC);
+  box-shadow: 0 0 8px var(--accent-glow, rgba(22,104,220,0.4));
+  z-index: 1;
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(22, 104, 220, 0.12);
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-card:hover .stat-icon-wrap {
+  transform: scale(1.1);
+  box-shadow: 0 0 24px rgba(22,104,220,0.25);
 }
 
 .stat-inner {
@@ -57,14 +128,17 @@
   gap: 16px;
 }
 
+/* ★ 图标容器 — 内发光 */
 .stat-icon-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 56px;
   height: 56px;
-  border-radius: 12px;
+  border-radius: 14px;
   flex-shrink: 0;
+  box-shadow: inset 0 0 20px rgba(22,104,220,0.08);
+  transition: all 0.35s var(--easing);
 }
 
 .stat-info {
@@ -79,9 +153,19 @@
   line-height: 1.2;
 }
 
-/* ---- 趋势图 ---- */
+/* ========== 趋势图卡片 ========== */
 .trend-card {
-  border-radius: 8px !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--glass-border) !important;
+  background: rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s var(--easing);
+}
+
+.trend-card:hover {
+  box-shadow: var(--shadow-hover);
 }
 
 /* 两列等高 */
@@ -89,23 +173,23 @@
   align-items: stretch;
   display: flex;
 }
-
 .row-stretch > .ant-col {
   display: flex;
   flex-direction: column;
 }
-
 .row-stretch > .ant-col > .ant-card {
   height: 100%;
 }
 
+/* ========== 3D 柱状图 ========== */
 .bar-chart {
   display: flex;
   align-items: flex-end;
   justify-content: space-around;
-  height: 200px;
+  height: 220px;
   padding: 16px 0;
   gap: 8px;
+  border-bottom: 1px solid rgba(22,104,220,0.08);
 }
 
 .bar-group {
@@ -119,69 +203,152 @@
 .bar-pair {
   display: flex;
   align-items: flex-end;
-  gap: 4px;
-  height: 170px;
+  gap: 5px;
+  height: 180px;
   width: 100%;
   justify-content: center;
+  perspective: 200px;
 }
 
+/* ★ 3D 柱体 */
 .bar {
-  width: 16px;
-  border-radius: 3px 3px 0 0;
-  transition: height 0.5s ease;
-  min-height: 2px;
+  width: 18px;
+  border-radius: 4px 4px 0 0;
+  transition: all 0.35s var(--easing);
+  min-height: 3px;
+  position: relative;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  animation: barGrow 0.6s var(--easing) backwards;
 }
 
+@keyframes barGrow {
+  from { height: 0 !important; opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ★ 3D 柱体顶面 */
+.bar::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 4px 4px 0 0;
+  transform: rotateX(60deg) translateZ(2px);
+}
+
+/* ★ 3D 柱体左侧暗面 */
+.bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -4px;
+  bottom: 0;
+  width: 4px;
+  border-radius: 4px 0 0 0;
+  transform: skewY(45deg);
+  transform-origin: right top;
+}
+
+/* 访问量柱 — 科技蓝渐变 */
 .bar-visits {
-  background: linear-gradient(180deg, #1668DC, #4D94E8);
+  background: linear-gradient(180deg, #4D94E8 0%, #1668DC 50%, #0A4BA0 100%);
+  box-shadow: 0 0 12px rgba(22,104,220,0.35), inset 0 -4px 8px rgba(10,22,40,0.1);
+}
+.bar-visits::before {
+  background: linear-gradient(180deg, #6DA8F0, #4D94E8);
+}
+.bar-visits::after {
+  background: linear-gradient(180deg, #0A4BA0, #083880);
 }
 
+/* 订单柱 — 国风金渐变 */
 .bar-orders {
-  background: linear-gradient(180deg, #C9A45C, #E0BC75);
+  background: linear-gradient(180deg, #E0BC75 0%, #C9A45C 50%, #A8853E 100%);
+  box-shadow: 0 0 12px rgba(201,164,92,0.35), inset 0 -4px 8px rgba(100,70,20,0.1);
+}
+.bar-orders::before {
+  background: linear-gradient(180deg, #EAC988, #E0BC75);
+}
+.bar-orders::after {
+  background: linear-gradient(180deg, #A8853E, #8A6E2E);
 }
 
+/* ★ hover 发光增强 */
+.bar:hover {
+  filter: brightness(1.25);
+  transform: scale(1.06) translateZ(10px);
+  box-shadow: 0 0 24px rgba(22,104,220,0.5), inset 0 -4px 8px rgba(10,22,40,0.1);
+}
+.bar-orders:hover {
+  box-shadow: 0 0 24px rgba(201,164,92,0.5), inset 0 -4px 8px rgba(100,70,20,0.1);
+}
+
+/* 图例 */
 .chart-legend {
   display: flex;
   gap: 24px;
   justify-content: center;
-  padding-top: 8px;
-  border-top: 1px solid #f0f0f0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(22,104,220,0.06);
 }
-
 .chart-legend span {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
   color: #6B7280;
+  transition: all 0.2s;
 }
-
+.chart-legend span:hover {
+  color: #1F2937;
+  transform: translateY(-1px);
+}
 .dot {
   display: inline-block;
   width: 10px;
   height: 10px;
   border-radius: 50%;
+  transition: all 0.3s var(--easing);
 }
-
 .dot-visits {
-  background: #1668DC;
+  background: linear-gradient(135deg, #4D94E8, #1668DC);
+  box-shadow: 0 0 8px rgba(22,104,220,0.4);
 }
-
 .dot-orders {
-  background: #C9A45C;
+  background: linear-gradient(135deg, #E0BC75, #C9A45C);
+  box-shadow: 0 0 8px rgba(201,164,92,0.4);
+}
+.chart-legend span:hover .dot {
+  transform: scale(1.3);
 }
 
-/* ---- 公告 ---- */
+/* ========== 公告卡片 ========== */
 .announce-card {
-  border-radius: 8px !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--glass-border) !important;
+  background: rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
   height: 100%;
 }
 
 .announce-item {
   padding: 10px 0;
-  border-bottom: 1px dashed #f0f0f0;
+  border-bottom: 1px dashed rgba(22,104,220,0.08);
+  transition: all 0.25s var(--easing);
+  cursor: pointer;
+  border-radius: 6px;
+  padding-left: 4px;
+  padding-right: 4px;
 }
-
+.announce-item:hover {
+  background: rgba(22,104,220,0.04);
+  padding-left: 8px;
+}
 .announce-item:last-child {
   border-bottom: none;
 }
@@ -192,6 +359,10 @@
   display: inline-block;
   max-width: calc(100% - 60px);
   vertical-align: middle;
+  transition: color 0.2s;
+}
+.announce-item:hover .announce-title {
+  color: #1668DC;
 }
 
 .announce-time {
@@ -199,9 +370,14 @@
   padding-left: 0;
 }
 
-/* ---- 快捷入口 ---- */
+/* ========== 快捷入口 ========== */
 .shortcut-card {
-  border-radius: 8px !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--glass-border) !important;
+  background: rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
 }
 
 .shortcut-item {
@@ -210,18 +386,33 @@
   align-items: center;
   gap: 8px;
   padding: 20px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.2s;
-  background: #F9FAFB;
+  transition: all 0.3s var(--easing);
+  background: rgba(249,250,251,0.6);
+  border: 1px solid transparent;
 }
-
 .shortcut-item:hover {
-  background: rgba(22, 104, 220, 0.06);
-  transform: translateY(-2px);
+  background: rgba(22,104,220,0.06);
+  border-color: rgba(22,104,220,0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(22,104,220,0.1);
+}
+.shortcut-item:hover .shortcut-icon {
+  transform: rotate(5deg) scale(1.15);
+  color: #1A78F0 !important;
 }
 
 .shortcut-icon {
   font-size: 28px !important;
   color: #1668DC !important;
+  transition: all 0.35s var(--easing);
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+  .welcome-banner { border-radius: var(--radius-md) !important; }
+  .welcome-emblem { font-size: 32px; }
+  .stat-icon-wrap { width: 48px; height: 48px; border-radius: 12px; }
+  .bar { width: 14px; }
 }

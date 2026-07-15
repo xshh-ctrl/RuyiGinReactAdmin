@@ -1,7 +1,6 @@
 /* ========================================
-   如意 · 国风科技蓝 布局样式
-   核心：整屏宽高 = 100vw/100vh
-   顶部固定高度、左侧固定宽度、内容区自适应+滚动
+   如意 · 国风科技蓝 升级版布局样式
+   玻璃拟态 + 暗色科技 + 渐变网格
    ======================================== */
 
 .ruyi-layout {
@@ -12,7 +11,7 @@
   flex-direction: column;
 }
 
-/* ---- 顶部 Header ---- */
+/* ========== 顶部 Header — 玻璃拟态浮顶 ========== */
 .ruyi-header {
   display: flex;
   align-items: center;
@@ -20,11 +19,34 @@
   padding: 0 20px !important;
   height: 64px;
   line-height: 64px;
-  background: #FFFFFF !important;
-  border-bottom: 1px solid #E8EAED;
-  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+  background: rgba(255,255,255,0.72) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: none !important;
+  box-shadow:
+    0 1px 0 rgba(22,104,220,0.12),
+    0 2px 20px rgba(10,22,40,0.06);
   flex-shrink: 0;
-  z-index: 10;
+  z-index: 100;
+  position: relative;
+}
+
+/* ★ Header 底部渐变发光线 */
+.ruyi-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(22,104,220,0.35) 30%,
+    rgba(201,164,92,0.25) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 .ruyi-header-left {
@@ -35,8 +57,14 @@
 
 .ruyi-collapse-btn {
   font-size: 18px !important;
+  transition: all 0.3s var(--easing) !important;
+}
+.ruyi-collapse-btn:hover {
+  background: rgba(22,104,220,0.1) !important;
+  transform: scale(1.1);
 }
 
+/* ★ Logo 符号 — 光晕呼吸 */
 .ruyi-logo {
   display: flex;
   align-items: center;
@@ -48,21 +76,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #1668DC 0%, #0A4BA0 100%);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1A78F0 0%, #0A4BA0 100%);
   color: #fff;
   font-size: 20px;
   font-weight: bold;
-  font-family: "STKaiti", "KaiTi", serif;
-  box-shadow: 0 2px 8px rgba(22, 104, 220, 0.35);
+  font-family: "STKaiti","KaiTi",serif;
+  box-shadow:
+    0 2px 12px rgba(22,104,220,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%,100% {
+    box-shadow: 0 2px 12px rgba(22,104,220,0.4), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  50% {
+    box-shadow: 0 2px 20px rgba(22,104,220,0.6), 0 0 30px rgba(22,104,220,0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
 }
 
 .ruyi-logo-text {
   font-size: 18px;
   font-weight: 600;
-  color: #1F2937;
+  background: linear-gradient(135deg, #1F2937, #1668DC);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -73,18 +116,29 @@
   gap: 8px;
 }
 
+.ruyi-header-right .ant-btn {
+  transition: all 0.25s var(--easing) !important;
+}
+.ruyi-header-right .ant-btn:hover {
+  background: rgba(22,104,220,0.1) !important;
+  transform: translateY(-1px);
+  color: #1668DC !important;
+}
+
 .ruyi-user-dropdown {
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  padding: 0 4px;
-  border-radius: 6px;
-  transition: background 0.2s;
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all 0.25s var(--easing);
 }
-
 .ruyi-user-dropdown:hover {
-  background: rgba(22, 104, 220, 0.06);
+  background: rgba(22,104,220,0.08);
+  border-color: rgba(22,104,220,0.15);
+  box-shadow: 0 2px 12px rgba(22,104,220,0.12);
 }
 
 .ruyi-username {
@@ -93,71 +147,179 @@
   white-space: nowrap;
 }
 
-/* ---- 主体区域 ---- */
+/* ========== 主体区域 ========== */
 .ruyi-body {
   flex: 1;
   overflow: hidden;
   display: flex;
 }
 
-/* ---- 左侧 Sider ---- */
+/* ========== 左侧 Sider — 暗色科技风 ========== */
 .ruyi-sider {
   position: relative;
-  background: linear-gradient(180deg, #0A1628 0%, #102A4C 100%) !important;
+  background:
+    radial-gradient(ellipse at top, rgba(22,104,220,0.1) 0%, transparent 60%),
+    linear-gradient(180deg, #0A1628 0%, #0D2138 50%, #102A4C 100%) !important;
   overflow: hidden;
   flex-shrink: 0;
+  box-shadow: -4px 0 24px rgba(10,22,40,0.15);
 }
 
+/* ★ 科技网格纹理 */
+.ruyi-sider::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(22,104,220,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,104,220,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ★ 右侧呼吸光带 */
 .ruyi-sider-deco {
   position: absolute;
   top: 0;
   right: 0;
   width: 2px;
   height: 100%;
-  background: linear-gradient(180deg, transparent, rgba(22, 104, 220, 0.4), transparent);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(22,104,220,0.5) 30%,
+    rgba(201,164,92,0.3) 70%,
+    transparent 100%
+  );
+  animation: siderBreath 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes siderBreath {
+  0%,100% { opacity: 0.4; }
+  50%     { opacity: 0.8; }
 }
 
 .ruyi-menu {
   background: transparent !important;
   border-inline-end: none !important;
   padding-top: 8px;
+  position: relative;
+  z-index: 2;
 }
 
-/* ---- 内容区 ---- */
+/* ★ 菜单项 hover 微交互 */
+.ruyi-menu .ant-menu-item {
+  transition: all 0.25s var(--easing-smooth) !important;
+  border-radius: 8px !important;
+  margin: 2px 8px !important;
+  width: calc(100% - 16px) !important;
+}
+.ruyi-menu .ant-menu-item:hover {
+  padding-left: 28px !important;
+  background: rgba(26,120,240,0.18) !important;
+}
+
+/* ★ 选中态 — 左侧金色光条 + 蓝光晕 */
+.ruyi-menu .ant-menu-item-selected {
+  background: linear-gradient(90deg, rgba(22,104,220,0.3), rgba(22,104,220,0.08)) !important;
+  box-shadow:
+    inset 0 0 20px rgba(22,104,220,0.15),
+    0 0 16px rgba(22,104,220,0.15);
+  position: relative;
+}
+.ruyi-menu .ant-menu-item-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #DDB874, #C9A45C);
+  box-shadow: 0 0 8px rgba(201,164,92,0.6);
+  animation: menuIndicator 0.3s var(--easing);
+}
+
+@keyframes menuIndicator {
+  from { height: 0; opacity: 0; }
+  to   { height: 60%; opacity: 1; }
+}
+
+/* ========== 内容区 — 渐变 + 网格 ========== */
 .ruyi-content {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  background: #F0F2F5;
+  background:
+    linear-gradient(rgba(22,104,220,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,104,220,0.03) 1px, transparent 1px),
+    linear-gradient(160deg, #EBF0F7 0%, #E2E8F2 100%);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
   padding: 16px;
 }
 
-/* 滚动条美化 */
-.ruyi-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.ruyi-content::-webkit-scrollbar-track {
-  background: transparent;
-}
-
+/* ★ 发光蓝滚动条 */
+.ruyi-content::-webkit-scrollbar { width: 7px; }
+.ruyi-content::-webkit-scrollbar-track { background: transparent; }
 .ruyi-content::-webkit-scrollbar-thumb {
-  background: rgba(22, 104, 220, 0.2);
-  border-radius: 3px;
+  background: linear-gradient(180deg, #4D94E8, #1668DC);
+  border-radius: 4px;
+  box-shadow: 0 0 6px rgba(22,104,220,0.3);
 }
-
 .ruyi-content::-webkit-scrollbar-thumb:hover {
-  background: rgba(22, 104, 220, 0.4);
+  background: linear-gradient(180deg, #1668DC, #0A4BA0);
+  box-shadow: 0 0 10px rgba(22,104,220,0.5);
 }
 
-/* ---- 通用工具类 ---- */
-.ruyi-card {
-  border-radius: 8px;
-  border: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.3s;
+/* ========== 通用卡片升级 ========== */
+:where(.ruyi-card) {
+  position: relative;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--glass-border) !important;
+  background: rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s var(--easing);
+  overflow: hidden;
 }
 
-.ruyi-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+/* 卡片顶部高光线 */
+:where(.ruyi-card)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(22,104,220,0.2), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:where(.ruyi-card):hover {
+  transform: translateY(-4px) scale(1.005);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(22,104,220,0.2) !important;
+}
+
+/* 滚动揭示 */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s var(--easing);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .ruyi-logo-text { font-size: 15px; }
+  .ruyi-logo-symbol { width: 32px; height: 32px; font-size: 16px; }
+  .ruyi-username { display: none; }
 }
